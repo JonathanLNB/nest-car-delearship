@@ -11,7 +11,7 @@ export class CarsController {
   }
 
   @Get(':id')
-  getCarbyID(@Param('id', ParseIntPipe) id: string) {
-    return this.carsService.findOneById(+id);
+  getCarbyID(@Param('id', ParseIntPipe) id: number) {
+    return this.carsService.findOneById(id);
   }
 }
