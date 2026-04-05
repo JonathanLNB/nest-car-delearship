@@ -43,7 +43,6 @@ export class CarsService {
       throw new BadRequestException(`Car id is not valid inside body`);
 
     this.cars = this.cars.map((car) => {
-
       if (car.id === updateCarDto.id) {
         carDB = { ...carDB, ...updateCarDto, id };
         return carDB;
@@ -53,5 +52,11 @@ export class CarsService {
     });
 
     return carDB;
+  }
+
+  delete(id: string) {
+    this.findOneById(id);
+    this.cars = this.cars.filter((car) => car.id !== id);
+    return true;
   }
 }

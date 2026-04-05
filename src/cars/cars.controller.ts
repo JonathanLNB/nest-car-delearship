@@ -36,14 +36,17 @@ class CarsController {
   }
 
   @Patch(':id')
-  updateCar(@Body() updateCarDto: UpdateCarDto, @Param('id', ParseUUIDPipe) id: string) {
+  updateCar(
+    @Body() updateCarDto: UpdateCarDto,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
     return this.carsService.update(id, updateCarDto);
   }
 
   @Delete(':id')
   deleteCar(@Param('id', ParseUUIDPipe) id: string) {
     return {
-      deleted: true,
+      deleted: this.carsService.delete(id),
       id: id,
     };
   }
