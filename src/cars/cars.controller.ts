@@ -13,6 +13,7 @@ import {
 } from '@nestjs/common';
 import { CarsService } from './cars.service';
 import { CreateCarDto } from './dto/create-car.dto';
+import { UpdateCarDto } from './dto/update-car.dto';
 
 @Controller('cars')
 class CarsController {
@@ -35,8 +36,8 @@ class CarsController {
   }
 
   @Patch(':id')
-  updateCar(@Body() body: any, @Param('id', ParseUUIDPipe) id: string) {
-    return body;
+  updateCar(@Body() updateCarDto: UpdateCarDto, @Param('id', ParseUUIDPipe) id: string) {
+    return this.carsService.update(id, updateCarDto);
   }
 
   @Delete(':id')
