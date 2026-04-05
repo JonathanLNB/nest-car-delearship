@@ -31,7 +31,7 @@ class CarsController {
   @Post()
   @UsePipes(ValidationPipe)
   createCar(@Body() createCar: CreateCarDto) {
-    return createCar;
+    return this.carsService.create(createCar);
   }
 
   @Patch(':id')
