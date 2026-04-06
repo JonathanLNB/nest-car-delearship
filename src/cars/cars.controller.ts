@@ -30,7 +30,6 @@ class CarsController {
   }
 
   @Post()
-  @UsePipes(ValidationPipe)
   createCar(@Body() createCar: CreateCarDto) {
     return this.carsService.create(createCar);
   }
